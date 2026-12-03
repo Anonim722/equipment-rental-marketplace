@@ -1,17 +1,111 @@
+"use client";
+
 import Link from "next/link";
+import { Menu, Package, X } from "lucide-react";
+import { useState } from "react";
+
+const navigationLinks = [
+  { href: "/", label: "Home" },
+  { href: "/catalog", label: "Catalog" },
+] as const;
 
 export function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  function closeMenu() {
+    setIsMenuOpen(false);
+  }
+
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
-        <Link href="/" className="text-lg font-bold tracking-tight text-slate-950">
-          Прокат
+    <header className="relative z-10 border-b border-slate-200 bg-white">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <Link
+          className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-slate-950"
+          href="/"
+          onClick={closeMenu}
+        >
+          <Package aria-hidden="true" className="size-6 text-blue-700" />
+          <span>Equipment Rental</span>
         </Link>
-        <nav aria-label="Основная навигация" className="flex items-center gap-5 text-sm font-medium">
-          <Link className="text-slate-600 hover:text-emerald-700" href="/catalog">Каталог</Link>
-          <Link className="text-slate-600 hover:text-emerald-700" href="/login">Войти</Link>
+
+        <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
+          {navigationLinks.map((link) => (
+            <Link
+              className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700"
+              href={link.href}
+              key={link.href}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <div className="flex items-center gap-3">
+            <Link
+              className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+              href="/login"
+            >
+              Log in
+            </Link>
+            <Link
+              className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+              href="/register"
+            >
+              Sign up
+            </Link>
+          </div>
         </nav>
+
+        <button
+          aria-controls="mobile-navigation"
+          aria-expanded={isMenuOpen}
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          className="inline-flex size-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 md:hidden"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          type="button"
+        >
+          {isMenuOpen ? (
+            <X aria-hidden="true" className="size-5" />
+          ) : (
+            <Menu aria-hidden="true" className="size-5" />
+          )}
+        </button>
       </div>
+
+      {isMenuOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="border-t border-slate-200 bg-white px-4 py-4 md:hidden"
+          id="mobile-navigation"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col gap-1 sm:px-2">
+            {navigationLinks.map((link) => (
+              <Link
+                className="rounded-lg px-3 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-700"
+                href={link.href}
+                key={link.href}
+                onClick={closeMenu}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <div className="mt-2 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
+              <Link
+                className="rounded-lg border border-slate-200 px-4 py-2.5 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                href="/login"
+                onClick={closeMenu}
+              >
+                Log in
+              </Link>
+              <Link
+                className="rounded-lg bg-blue-700 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-blue-800"
+                href="/register"
+                onClick={closeMenu}
+              >
+                Sign up
+              </Link>
+            </div>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
