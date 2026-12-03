@@ -4,17 +4,17 @@ import { io } from "next/cache";
 
 const footerLinks = [
   {
-    title: "Explore",
+    title: "Навігація",
     links: [
-      { href: "/", label: "Home" },
-      { href: "/catalog", label: "Catalog" },
+      { href: "/", label: "Головна" },
+      { href: "/catalog", label: "Каталог" },
     ],
   },
   {
-    title: "Account",
+    title: "Обліковий запис",
     links: [
-      { href: "/login", label: "Log in" },
-      { href: "/register", label: "Sign up" },
+      { href: "/login", label: "Увійти" },
+      { href: "/register", label: "Зареєструватися" },
     ],
   },
 ] as const;
@@ -25,10 +25,10 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 md:grid-cols-[1fr_auto_auto] md:gap-16 lg:px-8">
         <div className="max-w-sm">
           <Link className="text-lg font-bold tracking-tight text-slate-950" href="/">
-            Equipment Rental
+            Оренда обладнання
           </Link>
           <p className="mt-3 text-sm leading-6 text-slate-600">
-            Find the equipment you need or rent out tools and machinery you own.
+            Знаходьте потрібне обладнання або здавайте в оренду власні інструменти й техніку.
           </p>
         </div>
 
@@ -53,7 +53,7 @@ export function Footer() {
 
       <div className="border-t border-slate-200">
         <div className="mx-auto max-w-7xl px-4 py-4 text-sm text-slate-500 sm:px-6 lg:px-8">
-          © <Suspense fallback="2026"><CurrentYear /></Suspense> Equipment Rental
+          © <Suspense fallback="2026"><CurrentYear /></Suspense> Оренда обладнання
         </div>
       </div>
     </footer>

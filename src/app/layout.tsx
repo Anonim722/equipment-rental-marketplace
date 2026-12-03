@@ -15,14 +15,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Прокат — аренда оборудования",
-  description: "Маркетплейс аренды оборудования и техники",
+  title: "Оренда обладнання — маркетплейс",
+  description: "Маркетплейс для оренди інструментів, техніки та обладнання",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="uk"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-slate-50 text-slate-950">

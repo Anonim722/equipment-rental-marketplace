@@ -38,19 +38,19 @@ type Benefit = {
 };
 
 const categories: Category[] = [
-  { name: "Power Tools", slug: "power-tools", icon: Hammer },
-  { name: "Construction Equipment", slug: "construction-equipment", icon: HardHat },
-  { name: "Garden Equipment", slug: "garden-equipment", icon: Leaf },
-  { name: "Vehicles", slug: "vehicles", icon: Truck },
-  { name: "Audio & Video", slug: "audio-video", icon: AudioLines },
-  { name: "Other Equipment", slug: "other-equipment", icon: Package },
+  { name: "Електроінструменти", slug: "power-tools", icon: Hammer },
+  { name: "Будівельне обладнання", slug: "construction-equipment", icon: HardHat },
+  { name: "Садове обладнання", slug: "garden-equipment", icon: Leaf },
+  { name: "Транспорт", slug: "vehicles", icon: Truck },
+  { name: "Аудіо та відео", slug: "audio-video", icon: AudioLines },
+  { name: "Інше обладнання", slug: "other-equipment", icon: Package },
 ];
 
 const featuredEquipment: FeaturedEquipment[] = [
   {
     id: "cordless-impact-driver",
-    name: "Cordless Impact Driver",
-    category: "Power Tools",
+    name: "Акумуляторний ударний шурупокрут",
+    category: "Електроінструменти",
     pricePerDay: 18,
     location: "Austin, TX",
     icon: Hammer,
@@ -58,8 +58,8 @@ const featuredEquipment: FeaturedEquipment[] = [
   },
   {
     id: "compact-mini-excavator",
-    name: "Compact Mini Excavator",
-    category: "Construction Equipment",
+    name: "Компактний мініекскаватор",
+    category: "Будівельне обладнання",
     pricePerDay: 185,
     location: "Denver, CO",
     icon: Construction,
@@ -67,8 +67,8 @@ const featuredEquipment: FeaturedEquipment[] = [
   },
   {
     id: "electric-pressure-washer",
-    name: "Electric Pressure Washer",
-    category: "Garden Equipment",
+    name: "Електрична мийка високого тиску",
+    category: "Садове обладнання",
     pricePerDay: 42,
     location: "Portland, OR",
     icon: Leaf,
@@ -76,8 +76,8 @@ const featuredEquipment: FeaturedEquipment[] = [
   },
   {
     id: "portable-pa-system",
-    name: "Portable PA System",
-    category: "Audio & Video",
+    name: "Портативна акустична система",
+    category: "Аудіо та відео",
     pricePerDay: 65,
     location: "Nashville, TN",
     icon: AudioLines,
@@ -87,18 +87,18 @@ const featuredEquipment: FeaturedEquipment[] = [
 
 const benefits: Benefit[] = [
   {
-    title: "Affordable Rental Prices",
-    description: "Find practical options for your budget, with clear daily rates up front.",
+    title: "Доступні ціни на оренду",
+    description: "Обирайте обладнання відповідно до бюджету з прозорою ціною за день.",
     icon: CircleDollarSign,
   },
   {
-    title: "Verified Equipment Owners",
-    description: "Browse listings from owners who are reviewed by our marketplace team.",
+    title: "Перевірені власники обладнання",
+    description: "Переглядайте пропозиції власників, які пройшли перевірку на платформі.",
     icon: BadgeCheck,
   },
   {
-    title: "Easy and Convenient Rental",
-    description: "Compare nearby equipment and find the right fit for your next project.",
+    title: "Зручна оренда",
+    description: "Порівнюйте обладнання поблизу та знаходьте те, що потрібно для вашого проєкту.",
     icon: CalendarCheck,
   },
 ];
@@ -122,13 +122,13 @@ function HeroSection() {
         <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1.5 text-sm font-medium text-blue-800">
             <Package aria-hidden="true" className="size-4" />
-            Equipment for the work ahead
+            Усе необхідне для роботи
           </p>
           <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-            Rent the right equipment for every job
+            Орендуйте потрібне обладнання для будь-якого завдання
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-            Find dependable tools and machinery from local owners, for projects big and small.
+            Знаходьте надійні інструменти й техніку від місцевих власників для проєктів будь-якого масштабу.
           </p>
 
           <form
@@ -139,11 +139,11 @@ function HeroSection() {
           >
             <label className="flex min-h-12 flex-1 items-center gap-3 px-3">
               <Search aria-hidden="true" className="size-5 shrink-0 text-slate-400" />
-              <span className="sr-only">Search equipment</span>
+              <span className="sr-only">Пошук обладнання</span>
               <input
                 className="min-w-0 flex-1 border-0 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:ring-0"
                 name="q"
-                placeholder="What equipment do you need?"
+                placeholder="Яке обладнання вам потрібне?"
                 type="search"
               />
             </label>
@@ -152,7 +152,7 @@ function HeroSection() {
               type="submit"
             >
               <Search aria-hidden="true" className="size-4" />
-              Search
+              Знайти
             </button>
           </form>
 
@@ -160,7 +160,7 @@ function HeroSection() {
             className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800"
             href="/catalog"
           >
-            Browse Equipment
+            Переглянути обладнання
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
@@ -174,7 +174,7 @@ function HeroSection() {
 function HeroArtwork() {
   return (
     <div
-      aria-label="Illustration of equipment available to rent"
+      aria-label="Ілюстрація обладнання, доступного для оренди"
       className="relative mx-auto w-full max-w-xl"
       role="img"
     >
@@ -187,12 +187,12 @@ function HeroArtwork() {
             className="relative z-10 size-36 stroke-[1.2] text-blue-800 sm:size-52"
           />
           <div className="absolute bottom-5 left-5 z-20 rounded-xl border border-white/80 bg-white/90 px-4 py-3 shadow-sm backdrop-blur-sm sm:bottom-7 sm:left-7">
-            <p className="text-xs font-medium text-slate-500">Find what you need</p>
-            <p className="mt-0.5 text-sm font-semibold text-slate-900">Tools, machines & more</p>
+            <p className="text-xs font-medium text-slate-500">Знайдіть усе необхідне</p>
+            <p className="mt-0.5 text-sm font-semibold text-slate-900">Інструменти, техніка та інше</p>
           </div>
           <div className="absolute right-4 top-4 z-20 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm sm:right-6 sm:top-6">
             <span className="size-2 rounded-full bg-emerald-500" />
-            Local listings
+            Оголошення поблизу
           </div>
         </div>
       </div>
@@ -222,9 +222,9 @@ function CategoriesSection() {
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <SectionHeading
-        description="Explore popular categories and find the right equipment for your next project."
-        eyebrow="Find your fit"
-        title="Browse by Category"
+        description="Обирайте категорію та знаходьте обладнання для свого наступного проєкту."
+        eyebrow="Знайдіть потрібне"
+        title="Оберіть категорію"
       />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
         {categories.map((category) => (
@@ -259,15 +259,15 @@ function PopularEquipmentSection() {
       <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <SectionHeading
-            description="A few picks to get your search started."
-            eyebrow="Popular right now"
-            title="Popular Equipment"
+            description="Добірка обладнання, з якого зручно почати пошук."
+            eyebrow="Популярні пропозиції"
+            title="Популярне обладнання"
           />
           <Link
             className="mb-8 inline-flex min-h-10 items-center gap-2 self-start text-sm font-semibold text-blue-700 hover:text-blue-900 sm:self-auto"
             href="/catalog"
           >
-            View all equipment
+            Усе обладнання
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
@@ -287,7 +287,7 @@ function FeaturedEquipmentCard({ equipment }: { equipment: FeaturedEquipment }) 
   return (
     <article className="overflow-hidden rounded-xl border border-slate-200 bg-white">
       <div
-        aria-label={`${equipment.name} illustration`}
+        aria-label={`${equipment.name} — ілюстрація`}
         className={`flex h-44 items-center justify-center bg-gradient-to-br ${equipment.imageStyle}`}
         role="img"
       >
@@ -300,16 +300,16 @@ function FeaturedEquipmentCard({ equipment }: { equipment: FeaturedEquipment }) 
         <h3 className="mt-2 min-h-12 text-base font-semibold leading-6 text-slate-950">
           {equipment.name}
         </h3>
-        <p className="mt-3 text-sm text-slate-500">{equipment.location}</p>
+        <p className="mt-3 text-sm text-slate-500">Місцезнаходження: {equipment.location}</p>
         <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
           <p className="text-sm font-semibold text-slate-950">
-            ${equipment.pricePerDay} <span className="font-normal text-slate-500">/ day</span>
+            ${equipment.pricePerDay} <span className="font-normal text-slate-500">за день</span>
           </p>
           <Link
             className="inline-flex min-h-9 items-center rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800"
             href={`/equipment/${equipment.id}`}
           >
-            View Details
+            Детальніше
           </Link>
         </div>
       </div>
@@ -321,8 +321,8 @@ function BenefitsSection() {
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <SectionHeading
-        eyebrow="A better way to rent"
-        title="Why Choose Us?"
+        eyebrow="Оренда без зайвих турбот"
+        title="Чому обирають нас?"
       />
       <div className="grid gap-5 md:grid-cols-3">
         {benefits.map((benefit) => (
@@ -353,17 +353,17 @@ function CallToActionSection() {
       <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-slate-900 px-6 py-10 text-white sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:px-14">
         <div>
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Ready to Find Your Equipment?
+            Готові знайти потрібне обладнання?
           </h2>
           <p className="mt-3 max-w-2xl leading-7 text-slate-300">
-            Browse local listings and find the tools and equipment your next job needs.
+            Перегляньте місцеві оголошення та знайдіть інструменти й обладнання для своєї роботи.
           </p>
         </div>
         <Link
           className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-slate-900 transition-colors hover:bg-blue-50"
           href="/catalog"
         >
-          Explore Equipment
+          Переглянути обладнання
           <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
       </div>

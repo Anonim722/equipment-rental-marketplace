@@ -9,7 +9,7 @@ export function EquipmentList({ items }: EquipmentListProps) {
   if (items.length === 0) {
     return (
       <p className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center text-slate-600">
-        Объявления появятся здесь после подключения каталога.
+        Оголошення з’являться тут після підключення каталогу.
       </p>
     );
   }

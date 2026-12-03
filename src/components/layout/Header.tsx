@@ -5,8 +5,8 @@ import { Menu, Package, X } from "lucide-react";
 import { useState } from "react";
 
 const navigationLinks = [
-  { href: "/", label: "Home" },
-  { href: "/catalog", label: "Catalog" },
+  { href: "/", label: "Головна" },
+  { href: "/catalog", label: "Каталог" },
 ] as const;
 
 export function Header() {
@@ -25,10 +25,10 @@ export function Header() {
           onClick={closeMenu}
         >
           <Package aria-hidden="true" className="size-6 text-blue-700" />
-          <span>Equipment Rental</span>
+          <span>Оренда обладнання</span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Основна навігація" className="hidden items-center gap-8 md:flex">
           {navigationLinks.map((link) => (
             <Link
               className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700"
@@ -43,13 +43,13 @@ export function Header() {
               className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
               href="/login"
             >
-              Log in
+              Увійти
             </Link>
             <Link
               className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
               href="/register"
             >
-              Sign up
+              Зареєструватися
             </Link>
           </div>
         </nav>
@@ -57,7 +57,7 @@ export function Header() {
         <button
           aria-controls="mobile-navigation"
           aria-expanded={isMenuOpen}
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-label={isMenuOpen ? "Закрити меню" : "Відкрити меню"}
           className="inline-flex size-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 md:hidden"
           onClick={() => setIsMenuOpen((open) => !open)}
           type="button"
@@ -72,7 +72,7 @@ export function Header() {
 
       {isMenuOpen && (
         <nav
-          aria-label="Mobile navigation"
+          aria-label="Мобільна навігація"
           className="border-t border-slate-200 bg-white px-4 py-4 md:hidden"
           id="mobile-navigation"
         >
@@ -93,14 +93,14 @@ export function Header() {
                 href="/login"
                 onClick={closeMenu}
               >
-                Log in
+                Увійти
               </Link>
               <Link
                 className="rounded-lg bg-blue-700 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-blue-800"
                 href="/register"
                 onClick={closeMenu}
               >
-                Sign up
+                Зареєструватися
               </Link>
             </div>
           </div>

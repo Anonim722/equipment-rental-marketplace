@@ -22,9 +22,10 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
         {equipment.description}
       </p>
       <div className="mt-5 flex items-end justify-between gap-4 border-t border-slate-100 pt-4">
-        <span className="text-sm text-slate-500">{equipment.location}</span>
+        <span className="text-sm text-slate-500">Місцезнаходження: {equipment.location}</span>
         <span className="text-right text-sm font-semibold text-slate-950">
-          {formatCurrency(equipment.dailyRate)} <span className="font-normal text-slate-500">/ день</span>
+          <span className="sr-only">Ціна за день: </span>
+          {formatCurrency(equipment.dailyRate)} <span className="font-normal text-slate-500">за день</span>
         </span>
       </div>
     </article>
