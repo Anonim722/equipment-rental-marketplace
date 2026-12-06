@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Equipment Rental Marketplace — Frontend
 
-## Getting Started
+Маркетплейс оренди обладнання: каталог, сторінка обладнання, реєстрація та вхід.
+Next.js 16, React 19, TypeScript, Tailwind CSS.
 
-First, run the development server:
+Backend: https://github.com/Demenlast/equipment-rental-marketplace-backend
+(API вже розгорнуто, міграції та запуск бекенду — у його README)
+
+## Запуск
+
+```bash
+npm install
+```
+
+Створіть `.env.local` у корені проєкту:
+
+```dotenv
+NEXT_PUBLIC_API_URL=https://demenlast-001-site1.dtempurl.com/api
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Відкрийте http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Два кроки для перевірки
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Каталог** — http://localhost:3000/catalog показує 5 одиниць обладнання з назвою та ціною.
+   Картка відкриває сторінку з описом, а `/equipment/999` показує «Обладнання не знайдено».
+2. **Авторизація** — зареєструйтеся на `/register` (пароль на кшталт `Test123!`).
+   Після входу в шапці з'являються email і кнопка «Вийти».
