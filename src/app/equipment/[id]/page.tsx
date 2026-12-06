@@ -21,8 +21,12 @@ async function EquipmentDetails({ params }: { params: Promise<{ id: string }> })
 
   return (
     <div>
-      <h1 className="text-3xl font-bold tracking-tight">{equipment.name}</h1>
-      <p className="mt-4 text-lg font-semibold">
+      <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
+        {equipment.category}
+      </p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight">{equipment.name}</h1>
+      <p className="mt-4 leading-7 text-slate-600">{equipment.description}</p>
+      <p className="mt-6 text-lg font-semibold">
         {formatCurrency(equipment.pricePerDay)} <span className="font-normal text-slate-500">за день</span>
       </p>
     </div>
