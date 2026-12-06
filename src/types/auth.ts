@@ -1,7 +1,6 @@
 export type AuthUser = {
-  id: string;
-  name: string;
   email: string;
+  isEmailConfirmed: boolean;
 };
 
 export type LoginCredentials = {
@@ -9,11 +8,11 @@ export type LoginCredentials = {
   password: string;
 };
 
-export type RegisterData = LoginCredentials & {
-  name: string;
-};
+export type RegisterData = LoginCredentials;
 
-export type AuthResponse = {
-  user: AuthUser;
-  token: string;
+export type TokenResponse = {
+  tokenType: "Bearer";
+  accessToken: string;
+  expiresIn: number;
+  refreshToken: string;
 };

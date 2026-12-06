@@ -1,8 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, Package, X } from "lucide-react";
+import { Menu, Package, X, LogOut } from "lucide-react";
 import { useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
+
+
 
 const navigationLinks = [
   { href: "/", label: "Головна" },
@@ -11,6 +14,7 @@ const navigationLinks = [
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { user, isAuthenticated, isReady, logout } = useAuth();
 
   function closeMenu() {
     setIsMenuOpen(false);
@@ -38,19 +42,34 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <div className="flex items-center gap-3">
-            <Link
-              className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
-              href="/login"
-            >
-              Увійти
-            </Link>
-            <Link
-              className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
-              href="/register"
-            >
-              Зареєструватися
-            </Link>
+          <div className="flex min-w-48 items-center justify-end gap-3">
+            {!isReady ? null : isAuthenticated ? (
+              <>
+                <span className="text-sm text-slate-600">{user?.email}</span>
+                <button
+                  className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+                  onClick={logout}
+                  type="button"
+                >
+                  <LogOut aria-hidden="true" className="size-4" /> Вийти
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+                  href="/login"
+                >
+                  Увійти
+                </Link>
+                <Link
+                  className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+                  href="/register"
+                >
+                  Зареєструватися
+                </Link>
+              </>
+            )}
           </div>
         </nav>
 
@@ -87,21 +106,40 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
-            <div className="mt-2 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
-              <Link
-                className="rounded-lg border border-slate-200 px-4 py-2.5 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50"
-                href="/login"
-                onClick={closeMenu}
-              >
-                Увійти
-              </Link>
-              <Link
-                className="rounded-lg bg-blue-700 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-blue-800"
-                href="/register"
-                onClick={closeMenu}
-              >
-                Зареєструватися
-              </Link>
+
+            <div className="mt-2 border-t border-slate-100 pt-4">
+              {!isReady ? null : isAuthenticated ? (
+                <div className="flex items-center justify-between gap-3">
+                  <span className="truncate text-sm text-slate-600">{user?.email}</span>
+                  <button
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                    onClick={() => {
+                      logout();
+                      closeMenu();
+                    }}
+                    type="button"
+                  >
+                    <LogOut aria-hidden="true" className="size-4" /> Вийти
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-3">
+                  <Link
+                    className="rounded-lg border border-slate-200 px-4 py-2.5 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                    href="/login"
+                    onClick={closeMenu}
+                  >
+                    Увійти
+                  </Link>
+                  <Link
+                    className="rounded-lg bg-blue-700 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-blue-800"
+                    href="/register"
+                    onClick={closeMenu}
+                  >
+                    Зареєструватися
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </nav>

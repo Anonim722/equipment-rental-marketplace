@@ -1,17 +1,26 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
-import type { AuthUser } from "@/types/auth";
+import type { AuthUser, TokenResponse } from "@/types/auth";
 
 type AuthState = {
   user: AuthUser | null;
-  token: string | null;
-  setSession: (user: AuthUser, token: string) => void;
+  accessToken: string | null;
+  refreshToken: string | null;
+  setSession: (user: AuthUser, tokens: TokenResponse) => void;
   clearSession: () => void;
 };
 
-export const useAuthStore = create<AuthState>((set) => ({
-  user: null,
-  token: null,
-  setSession: (user, token) => set({ user, token }),
-  clearSession: () => set({ user: null, token: null }),
-}));
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set) => ({
+      user: null,
+      accessToken: null,
+      refreshToken: null,
+      setSession: (user, tokens) =>
+        set({ user, accessToken: tokens.accessToken, refreshToken: tokens.refreshToken }),
+      clearSession: () => set({ user: null, accessToken: null, refreshToken: null }),
+    }),
+    { name: "auth" },
+  ),
+);

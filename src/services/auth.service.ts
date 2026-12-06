@@ -1,14 +1,22 @@
 import { api } from "@/services/api";
-import type { AuthResponse, LoginCredentials, RegisterData } from "@/types/auth";
+import type { AuthUser, LoginCredentials, RegisterData, TokenResponse } from "@/types/auth";
 
 export const authService = {
-  async login(credentials: LoginCredentials): Promise<AuthResponse> {
-    const { data } = await api.post<AuthResponse>("/auth/login", credentials);
+  async register(input: RegisterData): Promise<void> {
+    await api.post("/auth/register", input);
+  },
+
+  async login(credentials: LoginCredentials): Promise<TokenResponse> {
+    const { data } = await api.post<TokenResponse>("/auth/login", credentials, {
+      params: { useCookies: false, useSessionCookies: false },
+    });
     return data;
   },
 
-  async register(input: RegisterData): Promise<AuthResponse> {
-    const { data } = await api.post<AuthResponse>("/auth/register", input);
+  async getMe(accessToken: string): Promise<AuthUser> {
+    const { data } = await api.get<AuthUser>("/auth/manage/info", {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
     return data;
   },
 };
