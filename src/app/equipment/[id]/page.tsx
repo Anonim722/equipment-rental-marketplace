@@ -26,7 +26,7 @@ async function EquipmentDetails({ params }: { params: Promise<{ id: string }> })
         // eslint-disable-next-line @next/next/no-img-element
         <img
           alt={equipment.name}
-          className="mb-8 aspect-[16/9] w-full rounded-xl bg-slate-100 object-cover"
+          className="mb-8 aspect-[16/9] w-full rounded-xl bg-slate-100 object-contain"
           src={equipment.imageUrl}
         />
       ) : (
