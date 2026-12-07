@@ -19,4 +19,15 @@ export const authService = {
     });
     return data;
   },
+    async forgotPassword(email: string): Promise<void> {
+    await api.post("/auth/forgotPassword", { email });
+  },
+
+  async resetPassword(input: { email: string; resetCode: string; newPassword: string }): Promise<void> {
+    await api.post("/auth/resetPassword", input);
+  },
+
+  async resendConfirmationEmail(email: string): Promise<void> {
+    await api.post("/auth/resendConfirmationEmail", { email });
+  },
 };

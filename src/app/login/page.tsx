@@ -41,6 +41,12 @@ export default function LoginPage() {
         <Input label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register("email")} />
         <Input label="Пароль" type="password" autoComplete="current-password" error={errors.password?.message} {...register("password")} />
 
+        <div className="text-right">
+          <Link className="text-sm font-semibold text-emerald-700 hover:underline" href="/forgot-password">
+            Забули пароль?
+          </Link>
+        </div>
+
         {serverError && (
           <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{serverError}</p>
         )}

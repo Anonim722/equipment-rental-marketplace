@@ -2,9 +2,9 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { authService } from "@/services/auth.service";
 
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -13,8 +13,9 @@ import { getAuthErrorMessage } from "@/lib/auth-errors";
 import { registerSchema, type RegisterFormValues } from "@/lib/validation/auth";
 
 export default function RegisterPage() {
-  const router = useRouter();
   const { register: registerUser } = useAuth();
+  const [registeredEmail, setRegisteredEmail] = useState<string | null>(null);
+  const [resent, setResent] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
@@ -27,12 +28,35 @@ export default function RegisterPage() {
     setServerError(null);
     try {
       await registerUser({ email, password }); // confirmPassword на бэк не отправляем
-      router.push("/catalog");
+      setRegisteredEmail(email);
     } catch (error) {
       setServerError(getAuthErrorMessage(error));
     }
   }
-
+  if (registeredEmail) {
+    return (
+      <section className="mx-auto w-full max-w-md px-6 py-12">
+        <h1 className="text-3xl font-bold tracking-tight">Акаунт створено</h1>
+        <p className="mt-6 text-slate-600">
+          Ми надіслали лист для підтвердження на <span className="font-semibold">{registeredEmail}</span>. Перейдіть за посиланням у листі.
+        </p>
+        <div className="mt-8 space-y-3">
+          <Button className="w-full" href="/catalog">До каталогу</Button>
+          <button
+            className="w-full text-sm font-semibold text-slate-600 hover:text-slate-900 disabled:opacity-60"
+            disabled={resent}
+            onClick={async () => {
+              await authService.resendConfirmationEmail(registeredEmail).catch(() => { });
+              setResent(true);
+            }}
+            type="button"
+          >
+            {resent ? "Лист надіслано ще раз" : "Не отримали лист? Надіслати ще раз"}
+          </button>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="mx-auto w-full max-w-md px-6 py-12">
       <h1 className="text-3xl font-bold tracking-tight">Реєстрація</h1>

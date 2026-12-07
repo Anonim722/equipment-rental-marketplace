@@ -9,6 +9,7 @@ const messages: Record<string, string> = {
   PasswordRequiresLower: "Пароль має містити малу літеру",
   PasswordRequiresUpper: "Пароль має містити велику літеру",
   PasswordRequiresNonAlphanumeric: "Пароль має містити спецсимвол (!@#…)",
+    InvalidToken: "Код недійсний або застарів. Запросіть новий",
 };
 
 export function getAuthErrorMessage(error: unknown): string {
