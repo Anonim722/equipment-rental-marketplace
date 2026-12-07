@@ -5,7 +5,8 @@ import { equipmentService } from "@/services/equipment.service";
 
 async function CatalogItems() {
   const items = await equipmentService.list();
-  return <EquipmentList items={items} />;
+  const availableItems = items.filter((item) => item.isAvailable);
+  return <EquipmentList items={availableItems} />;
 }
 
 export default function CatalogPage() {
