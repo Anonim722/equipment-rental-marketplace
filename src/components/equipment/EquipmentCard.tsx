@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { formatCurrency } from "@/lib/utils";
 import type { Equipment } from "@/types/equipment";
+import { Package } from "lucide-react";
 
 type EquipmentCardProps = {
   equipment: Equipment;
@@ -12,10 +13,22 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
 
   return (
     <article
-      className={`flex h-full flex-col rounded-xl border p-5 shadow-sm transition ${
-        isAvailable ? "border-slate-200 bg-white" : "border-slate-200 bg-slate-50 opacity-70"
-      }`}
+      className={`flex h-full flex-col rounded-xl border p-5 shadow-sm transition ${isAvailable ? "border-slate-200 bg-white" : "border-slate-200 bg-slate-50 opacity-70"
+        }`}
     >
+      {equipment.imageUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          alt={equipment.name}
+          className="mb-4 aspect-[4/3] w-full rounded-lg bg-slate-100 object-cover"
+          loading="lazy"
+          src={equipment.imageUrl}
+        />
+      ) : (
+        <div className="mb-4 flex aspect-[4/3] w-full items-center justify-center rounded-lg bg-slate-100 text-slate-400">
+          <Package aria-hidden="true" className="size-12" />
+        </div>
+      )}
       <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
         {equipment.category}
       </p>
@@ -34,9 +47,8 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
           <span className="font-normal text-slate-500">за день</span>
         </span>
         <span
-          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-            isAvailable ? "bg-emerald-50 text-emerald-700" : "bg-slate-200 text-slate-600"
-          }`}
+          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${isAvailable ? "bg-emerald-50 text-emerald-700" : "bg-slate-200 text-slate-600"
+            }`}
         >
           {isAvailable ? "Доступно" : "Недоступно"}
         </span>
