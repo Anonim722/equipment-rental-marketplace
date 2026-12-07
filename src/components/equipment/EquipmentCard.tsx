@@ -20,7 +20,7 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           alt={equipment.name}
-          className="mb-4 aspect-[4/3] w-full rounded-lg bg-slate-100 object-cover"
+          className="mb-4 aspect-[4/3] w-full rounded-lg bg-slate-100 object-contain"
           loading="lazy"
           src={equipment.imageUrl}
         />

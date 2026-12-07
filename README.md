@@ -3,6 +3,8 @@
 Маркетплейс оренди обладнання: каталог, сторінка обладнання, реєстрація та вхід.
 Next.js 16, React 19, TypeScript, Tailwind CSS.
 
+https://equipment-rental-marketplace-one.vercel.app
+
 Backend: https://github.com/Demenlast/equipment-rental-marketplace-backend
 (API вже розгорнуто, міграції та запуск бекенду — у його README)
 

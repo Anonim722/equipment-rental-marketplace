@@ -74,11 +74,11 @@ async function CatalogItems({ searchParams }: { searchParams: SearchParams }) {
       </form>
 
       <nav aria-label="Категорії" className="mb-6 flex flex-wrap gap-2">
-        <CategoryChip active={!category} href={catalogHref({ q: query })} label="Усі" />
+        <CategoryChip active={!category} href={catalogHref({ q: query, all: showAll })} label="Усі" />
         {catalogCategories.map((c) => (
           <CategoryChip
             active={category?.slug === c.slug}
-            href={catalogHref({ q: query, category: c.slug })}
+            href={catalogHref({ q: query, category: c.slug, all: showAll })}
             key={c.slug}
             label={c.label}
           />
