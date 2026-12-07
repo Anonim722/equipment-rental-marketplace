@@ -11,4 +11,5 @@ export type EquipmentFilters = {
   query?: string;
   category?: string;
   location?: string;
+  onlyAvailable?: boolean;
 };
